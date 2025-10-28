@@ -5,7 +5,7 @@ import Card from './Card';
 
 function Main(props) {
 
-    const { onEditProfile, onAddPlace } = props;
+    const { onEditProfile, onAddPlace, cards, onCardLike, onCardDelete } = props;
     const currentUser = useContext(CurrentUserContext);
 
     return (
@@ -26,7 +26,9 @@ function Main(props) {
             </section>
 
             <section className="elements">
-                <Card />
+                {cards.map((card) => (
+                    <Card key={card.id} card={card} onCardLike={onCardLike} onCardDelete={onCardDelete} />
+                ))}
             </section>
 
         </main>

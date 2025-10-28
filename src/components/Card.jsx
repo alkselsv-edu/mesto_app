@@ -2,15 +2,23 @@ import React from 'react';
 
 function Card(props) {
 
-    const { name, link } = props;
+    const { card, onCardLike, onCardDelete } = props;
+
+    const handleLikeClick = () => {
+        onCardLike(card);
+    }
+
+    const handleDeleteClick = () => {
+        onCardDelete(card);
+    }
 
     return (
         <div className="elements__item">
-            <button type="button" className="elements__basket" aria-label="удалить"></button>
-            <img className="elements__image" src={link} alt={name} />
+            <button type="button" className="elements__basket" aria-label="удалить" onClick={handleDeleteClick}></button>
+            <img className="elements__image" src={card.link} alt={card.name} />
             <div className="elements__item-bottom">
-                <h2 className="elements__title">{name}</h2>
-                <button type="button" className="elements__heart" aria-label="нравится"></button>
+                <h2 className="elements__title">{card.name}</h2>
+                <button type="button" className={`elements__heart ${card.isLiked ? "elements__heart_active" : ""}`} aria-label="нравится" onClick={handleLikeClick}></button>
             </div>
         </div>
     );
