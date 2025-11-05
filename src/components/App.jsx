@@ -7,6 +7,7 @@ import EditProfilePopup from './EditProfilePopup';
 import AddPlacePopup from './AddPlacePopup';
 import avatar from "../image/Avatar.png"
 import { CurrentUserContext } from '../contexts/CurrentUserContext';
+import ImagePopup from './ImagePopup';
 
 function App() {
 
@@ -61,6 +62,8 @@ function App() {
     const [currentUser, setCurrentUser] = useState(user);
     const [cards, setCards] = useState(data);
 
+    const [selectedCard, setSelectedCard] = useState(null);
+
     function handleEditProfileClick() {
         setIsEditProfilePopupOpen(true);
     }
@@ -95,12 +98,25 @@ function App() {
         setCards(newCards);
     }
 
+    function handleAddPlace(card) {
+        const maxId = Math.max(...cards.map((item) => item.id));
+        const newId = maxId + 1;
+        card.id = newId;
+        const newCards = [card, ...cards];
+        setCards(newCards);
+    }
+
+    function handleCardClick(card) {
+        setSelectedCard(card);
+    }
+
     return (
         <CurrentUserContext.Provider value={currentUser}>
             <EditProfilePopup isOpen={isEditProfilePopupOpen} onClose={closeAllPopups} onSubmit={handleUpdateUser} />
-            <AddPlacePopup isOpen={isAddPlacePopupOpen} onClose={closeAllPopups} />
+            <AddPlacePopup isOpen={isAddPlacePopupOpen} onClose={closeAllPopups} onSubmit={handleAddPlace} />
+            <ImagePopup card={selectedCard} onClose={closeAllPopups} />
             <Header />
-            <Main onEditProfile={handleEditProfileClick} onAddPlace={handleAddPlaceClick} cards={cards} onCardLike={handleCardLike} onCardDelete={handleCardDelete} />
+            <Main onEditProfile={handleEditProfileClick} onAddPlace={handleAddPlaceClick} cards={cards} onCardLike={handleCardLike} onCardDelete={handleCardDelete} onCardClick={handleCardClick} />
             <Footer />
         </CurrentUserContext.Provider>
     );
